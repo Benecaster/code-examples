@@ -1,16 +1,15 @@
 <?php
 // Perform a community action on episode publish
 
-// Circle's built-in onEpisodePublished() — canonical example.
+// A simplified version of Circle's built-in onEpisodePublished().
 public function onEpisodePublished( int $episode_id, int $show_id ): void {
     // 'default' → follow the show's setting, 'create' → always, 'skip' → never.
-    $mode       = get_post_meta( $episode_id, '_benecaster_circle_discussion_mode', true ) ?: 'default';
-    $show_wants = (bool) get_post_meta( $show_id, '_benecaster_circle_auto_discussion', true );
+    $mode     = get_post_meta( $episode_id, '_benecaster_circle_discussion_mode', true ) ?: 'default';
+    $settings = $this->settings( $show_id ); // the show's own Circle settings, not show meta
 
-    if ( $mode === 'skip' || ( $mode === 'default' && ! $show_wants ) ) { return; }
+    if ( $mode === 'skip' || ( $mode === 'default' && ! $settings['discussion_enabled'] ) ) { return; }
 
-    $space_id = get_post_meta( $episode_id, '_benecaster_circle_discussion_space', true )
-                ?: get_post_meta( $show_id, '_benecaster_circle_discussion_space', true );
+    $space_id = $settings['discussion_space']; // one space per show; no per-episode space
     if ( ! $space_id ) { return; }
 
     $post_url = $this->client( $show_id )->createPost( // the show's own Circle credentials
