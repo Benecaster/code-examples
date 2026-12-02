@@ -1,5 +1,5 @@
 <?php
-// React when a lapsed licence stops (and later restarts) subscriber billing
+// React when a lapsed license stops (and later restarts) subscriber billing
 
 add_action( 'benecaster_cutoff_billing_pause_complete', 'my_addon_billing_paused', 10, 3 );
 add_action( 'benecaster_cutoff_billing_resume_complete', 'my_addon_billing_resumed', 10, 3 );
@@ -7,7 +7,7 @@ add_action( 'benecaster_cutoff_billing_resume_complete', 'my_addon_billing_resum
 /**
  * @param int   $paused        Subscriptions successfully paused and tagged.
  * @param array $failures      [ [ 'subscription_id' => string, 'show_id' => int, 'message' => string ], … ]
- * @param array $skipped_shows show_id => 'test_mode' | 'no_keys'
+ * @param array $skipped_shows show_id => 'mode_mismatch' | 'no_keys'
  */
 function my_addon_billing_paused( int $paused, array $failures, array $skipped_shows ): void {
     // The interesting argument is $failures, not $paused. A failure means
