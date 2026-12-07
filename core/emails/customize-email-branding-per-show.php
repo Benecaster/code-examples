@@ -1,29 +1,10 @@
 <?php
-// Customize Email Header Branding Per Show
+// Give Each Show's Emails Its Own Accent Color and Logo
 
-add_filter(
-    'benecaster_email_wrapper_args',
-    function ( array $args, string $email_type, int $show_id ): array {
-        // Admin emails keep the default styling.
-        if ( ! empty( $args['is_admin_email'] ) ) {
-            return $args;
-        }
-
-        $branding = [
-            12 => [ 'accent' => '#1a5f7a', 'logo' => 'https://example.com/logo-show-a.png' ],
-            34 => [ 'accent' => '#7a1a2f', 'logo' => 'https://example.com/logo-show-b.png' ],
-        ];
-
-        if ( ! isset( $branding[ $show_id ] ) ) {
-            return $args;
-        }
-
-        $args['accent_color'] = $branding[ $show_id ]['accent'];
-        $args['logo_url']     = $branding[ $show_id ]['logo'];
-        $args['footer_text']  = $args['show_name'] . ' — thanks for listening.';
-
-        return $args;
-    },
-    10,
-    3
-);
+add_filter( 'benecaster_email_wrapper_args', function ( array $args, string $email_type, int $show_id ): array {
+    $brands = [
+        12 => [ 'accent_color' => '#c2410c', 'logo_url' => 'https://example.com/logos/morning-show.png' ],
+        34 => [ 'accent_color' => '#047857' ], // Keeps the show's artwork in the header.
+    ];
+    return isset( $brands[ $show_id ] ) ? array_merge( $args, $brands[ $show_id ] ) : $args;
+}, 10, 3 );
