@@ -1,5 +1,5 @@
 <?php
-// Customise the emailed signed link — lifetime, landing page, and what happens on click
+// Customize the emailed signed link — lifetime, landing page, and what happens on click
 
 /**
  * Shorten the life of emailed account links from one week to 48 hours.
@@ -48,7 +48,8 @@ add_action( 'benecaster_signed_link_consumed', function ( int $user_id, string $
 }, 10, 3 );
 
 /**
- * Show a friendly notice when someone arrives from a dead link.
+ * A notice on the home page for a refused sign-in link, on a site with no
+ * Benecaster account page (where Benecaster prints one itself).
  *
  * Say only that the link no longer works. Do NOT try to explain WHY —
  * Benecaster deliberately gives every refusal the same destination, because
@@ -57,14 +58,14 @@ add_action( 'benecaster_signed_link_consumed', function ( int $user_id, string $
  * on. Reading this flag and printing four different messages would rebuild
  * exactly the oracle the single destination removes.
  */
-add_action( 'benecaster_before_account', function (): void {
-    if ( empty( $_GET['benecaster_link_expired'] ) ) {
+add_action( 'wp_body_open', function (): void {
+    if ( ! is_front_page() || ! isset( $_GET['benecaster_link_expired'] ) ) {
         return;
     }
 
     printf(
-        '<p class="notice">%s</p>',
-        esc_html__( 'That link has expired or has already been used. Sign in, or use the follow form again to get a new one.', 'my-theme' )
+        '<p class="my-theme-notice" role="status">%s</p>',
+        esc_html__( 'That sign-in link didn’t work. Log in, or ask for a new link.', 'my-theme' )
     );
 } );
 
