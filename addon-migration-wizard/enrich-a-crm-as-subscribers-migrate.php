@@ -19,8 +19,10 @@ add_action(
                 // tier can land on a free tier as a 'subscriber'.
                 'is_free'   => $data['is_free'],
                 'joined_at' => $data['source_joined_at'],  // may be null
-                // A free member has no deadline, whatever the batch says.
-                'deadline'  => $data['is_free'] ? null : $data['grace_period_ends_at'],
+                // Already paying here: imported as complete, owes nothing.
+                'already_subscribed' => $data['already_subscribed'] ?? false,
+                // No deadline for a free member or a current subscriber.
+                'deadline'  => $data['grace_period_ends_at'],
             ]
         );
     },
