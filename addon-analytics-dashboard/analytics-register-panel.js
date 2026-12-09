@@ -6,6 +6,8 @@ const ext = ( window.BenecasterExtensions ??= {} );
     id: 'outlinks-clicks',                       // unique: prefix with your add-on
     title: i18n.__( 'Link clicks', 'benecaster-outlinks' ),
     order: 50,                                   // optional, default 100; lower first
+    // optional: false leaves the panel off, box and heading included. Synchronous, no hooks.
+    available: ( { showId, scope } ) => 'all' === scope || myOutlinksShowIds.includes( showId ),
     render: ( { showId, scope, dateFrom, dateTo, tierSlug } ) =>
         React.createElement( LinkClicks, { showId, scope, dateFrom, dateTo } ),
 } );
