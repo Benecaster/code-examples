@@ -25,10 +25,7 @@ add_filter( 'benecaster_analytics_digest_sections_weekly', function ( array $sec
     }
     $lines = [ sprintf( _n( '%s donation this week.', '%s donations this week.', count( $rows ), 'my-addon' ), number_format_i18n( count( $rows ) ) ) ];
     foreach ( $by_currency as $currency => $minor ) {
-        $lines[] = sprintf( '%s %s', $currency, number_format_i18n(
-            \Benecaster\Membership\RevenueLedgerRepository::to_major_units( $minor, $currency ),
-            \Benecaster\Membership\RevenueLedgerRepository::decimals_for( $currency )
-        ) );
+        $lines[] = benecaster_format_amount( $minor, $currency, $show_id, 'email' );
     }
     $sections[] = [ 'id' => 'my_addon_donations', 'title' => __( 'Listener support', 'my-addon' ), 'lines' => $lines ];
     return $sections;
