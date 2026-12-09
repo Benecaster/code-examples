@@ -8,5 +8,5 @@ if ( ! function_exists( 'benecaster_migration_get_funnel' ) ) {
 foreach ( benecaster_migration_get_funnel( $show_id ) as $batch ) {
     // $batch['totalImported'], ['totalCompleted'], ['totalDropped'], ['totalPending'],
     // ['gracePeriodDays'], ['graceEndsAt'], ['status'], ['recordsFreeTiers'],
-    // ['id'], ['sourcePlatform'], ['importDate']
+    // ['id'], ['sourcePlatform'], ['sourcePlatformName'], ['importDate']
 }
