@@ -11,5 +11,5 @@ add_filter( 'benecaster_subscribe_button_label', function ( string $label, ?arra
     $period = 'year' === $price['interval_unit']
         ? __( 'Become a Patron for the year', 'my-theme' )
         : __( 'Become a Patron', 'my-theme' );
-    return sprintf( '%1$s — $%2$s', $period, number_format_i18n( $price['amount_cents'] / 100, 2 ) );
+    return sprintf( '%1$s — %2$s', $period, benecaster_format_amount( (int) $price['amount_cents'], benecaster_get_show_currency( $show_id ), $show_id, 'site' ) );
 }, 10, 4 );
