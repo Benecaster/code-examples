@@ -12,6 +12,8 @@ if ( 'active' === $row['state'] ) {
     $href = $row['settings_url'] ?? null;            // Already running here.
 } elseif ( isset( $row['purchase_url'] ) ) {
     $href = $row['purchase_url'];                    // Nobody here owns it.
+} elseif ( isset( $row['purchase_unavailable'] ) ) {
+    return; // Not owned, and this site's plan has no way to buy it yet: link nowhere.
 } else {
     $href = admin_url( 'admin.php?page=benecaster#/settings/addons' ); // Owned: install it from Add-ons.
 }
