@@ -32,7 +32,7 @@ function my_addon_purchase_buyup( int $show_id, int $buyup_id, int $amount_cents
                 sprintf(
                     /* translators: %s: formatted current price */
                     __( 'The price is now %s. Please confirm the new amount.', 'my-addon' ),
-                    number_format_i18n( $data['amount_cents'] / 100, 2 )
+                    benecaster_format_amount( (int) $data['amount_cents'], benecaster_get_show_currency( $show_id ), $show_id, 'site' )
                 ),
                 $data
             );
