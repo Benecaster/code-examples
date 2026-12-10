@@ -22,3 +22,12 @@ add_action( 'benecaster_membership_tiers_reordered', function ( int $show_id, ar
         my_crm_set_plan_rank( $show_id, $tier_id, $rank );
     }
 }, 10, 2 );
+
+// On a show that uses a membership plugin, tiers are reordered on the Tier
+// Mapping board instead, and the hook carries tier SLUGS, not ids.
+// Same rule: rank = position, 0 = lowest.
+add_action( 'benecaster_tier_map_reordered', function ( int $show_id, array $tier_slugs ): void {
+    foreach ( $tier_slugs as $rank => $slug ) {
+        my_crm_set_plan_rank( $show_id, $slug, $rank );
+    }
+}, 10, 2 );
