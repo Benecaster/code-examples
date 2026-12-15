@@ -22,7 +22,7 @@ add_filter( 'benecaster_workbench_tile_state', function ( ?array $state, string 
         /* translators: %d: number of chapters */
         'summary'      => sprintf( _n( '%d chapter', '%d chapters', $count, 'my-plugin' ), $count ),
         'count'        => $count,
-        'action_url'   => '#/episodes/' . $episode_id . '?tab=chapters',
+        'action_url'   => '#/episodes/' . $episode_id . '?tab=more&section=chapters',
         'action_label' => __( 'Edit chapters', 'my-plugin' ),
     ];
 }, 10, 4 );
