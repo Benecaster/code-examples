@@ -4,7 +4,7 @@
 add_filter( 'benecaster_workbench_tiles', function ( array $tiles, int $show_id ): array {
     return $tiles + [
         'chapter-markers' => [
-            'label'      => __( 'Chapter markers', 'my-plugin' ),
+            'label'      => __( 'Chapter Markers', 'my-plugin' ),
             'stage'      => 'post-production',
             'priority'   => 40,
             'default_on' => false,
@@ -23,6 +23,6 @@ add_filter( 'benecaster_workbench_tile_state', function ( ?array $state, string 
         'summary'      => sprintf( _n( '%d chapter', '%d chapters', $count, 'my-plugin' ), $count ),
         'count'        => $count,
         'action_url'   => '#/episodes/' . $episode_id . '?tab=more&section=chapters',
-        'action_label' => __( 'Edit chapters', 'my-plugin' ),
+        'action_label' => __( 'Edit Chapters', 'my-plugin' ),
     ];
 }, 10, 4 );
