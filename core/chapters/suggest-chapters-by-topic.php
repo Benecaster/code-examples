@@ -6,7 +6,7 @@ add_filter( 'benecaster_chapter_topic_suggest_available', function ( bool $avail
     return $available || my_can_segment_by_topic( $episode_id );
 }, 10, 2 );
 
-// 2. Where you can't, say why. Shown under the greyed-out entry in place
+// 2. Where you can't, say why. Shown under the grayed-out entry in place
 //    of Benecaster's "Needs the AI Search add-on switched on for this show."
 add_filter( 'benecaster_chapter_topic_suggest_unavailable_reason', function ( string $reason, int $episode_id ): string {
     if ( '' !== $reason ) {
