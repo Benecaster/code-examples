@@ -1,0 +1,9 @@
+{
+    "format": "benecaster-podcast-workflow/checklist",
+    "version": 1,
+    "exported_at": "2026-11-16T14:03:00.000Z",
+    "steps": [
+        { "id": "step-1a2b3c4d5e6f", "label": "Audio QC", "required": true },
+        { "label": "Artwork uploaded", "required": false }
+    ]
+}
