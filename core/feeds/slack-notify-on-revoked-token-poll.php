@@ -1,9 +1,9 @@
 <?php
-// Ping a Slack channel when a cancelled subscriber's app polls a revoked token
+// Ping a Slack channel when a canceled subscriber's app polls a revoked token
 
 add_action( 'benecaster_feed_request_dispatched', function ( array $ctx ): void {
     if ( 'revoked' !== $ctx['token_status'] ) {
-        return; // only interested in cancelled subscribers still polling
+        return; // only interested in canceled subscribers still polling
     }
 
     $webhook = getenv( 'SLACK_WINBACK_WEBHOOK' );
