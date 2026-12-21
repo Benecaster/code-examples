@@ -1,7 +1,7 @@
 <?php
 // Deliver a downloadable extra to the people who bought your buy-up
 
-// Put colouring-book buyers on a mailing list when they open the "crafts" page.
+// Put coloring-book buyers on a mailing list when they open the "crafts" page.
 add_action( 'template_redirect', function (): void {
     if ( ! is_page( 'crafts' ) || ! is_user_logged_in() ) {
         return;
@@ -12,9 +12,9 @@ add_action( 'template_redirect', function (): void {
 
     // The "Colouring Book" buy-up's row ID in benecaster_buyups.
     // A buy-up lasts only as long as the membership it rides on.
-    $colouring_book_buyup_id = 12;
+    $coloring_book_buyup_id = 12;
 
-    if ( benecaster_user_has_buyup( $user_id, $colouring_book_buyup_id, $show_id ) ) {
+    if ( benecaster_user_has_buyup( $user_id, $coloring_book_buyup_id, $show_id ) ) {
         my_crm_subscribe( $user_id, 'crafts' ); // Your mailing-list integration.
     }
 
