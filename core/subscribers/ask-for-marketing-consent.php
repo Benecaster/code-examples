@@ -6,7 +6,7 @@ add_filter( 'benecaster_marketing_consent_label', function ( ?string $label, int
     if ( ! benecaster_addon_is_active( 'my-addon', $show_id ) ) {
         return $label;
     }
-    return __( 'Email me about new episodes and offers from this show.', 'my-addon' );
+    return __( 'Email Me About New Episodes and Offers from This Show.', 'my-addon' );
 }, 10, 2 );
 
 // 2. React — queue the API call; this runs inside a form post or a Stripe webhook.
