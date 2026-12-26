@@ -13,6 +13,8 @@ add_action(
                     'episode_id'   => $episode_id,
                     'user_id'      => $user_id,
                     'tier_slug'    => $log_entry['tier_slug'] ?? null,
+                    // True for a transition episode, which no Benecaster total counts.
+                    'is_transition' => ! empty( $log_entry['is_transition'] ),
                     'requested_at' => gmdate( 'c' ),
                 ] ),
             ]
