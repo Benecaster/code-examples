@@ -11,6 +11,9 @@ add_action( 'benecaster_download_logged', function ( int $episode_id, int $user_
     if ( $user_id <= 0 ) {
         return; // a public-feed download: nobody to credit
     }
+    if ( ! empty( $entry['is_transition'] ) ) {
+        return; // a welcome or goodbye sent to them: no download figure counts it
+    }
     $range = (string) ( $entry['byte_range'] ?? '' );
     if ( '' !== $range && ! str_starts_with( $range, 'bytes=0-' ) ) {
         return; // a later piece of a download already counted
