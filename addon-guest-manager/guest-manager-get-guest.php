@@ -20,7 +20,7 @@ if ( null !== $guest && '' !== $guest['edit_url'] && current_user_can( 'manage_o
 }
 
 // Offer the episode's own guests first in a mapping list, then search the roster
-// with GET /wp-json/benecaster-guest-manager/v1/guests?search=… (recipe guest-manager-guests-rest, manage_options).
+// with GET /wp-json/benecaster-guest-manager/v1/guests?search=… (recipe guest-manager-guests-rest: administrators and Manage guests holders).
 $suggested = function_exists( 'benecaster_guest_manager_get_episode_guests' )
     ? benecaster_guest_manager_get_episode_guests( $episode_id )
     : [];
