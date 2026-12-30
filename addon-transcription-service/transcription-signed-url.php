@@ -42,7 +42,7 @@ add_action( 'template_redirect', function (): void {
     exit;
 } );
 
-// 3. Optional: stop WordPress's own episode route giving the permanent address to non-editors.
+// 3. Optional: stop WordPress's own episode route from giving the permanent address to non-editors.
 add_filter( 'rest_prepare_benecaster_episode', function ( $response, $post ) {
     if ( $response instanceof WP_REST_Response && ! current_user_can( 'edit_post', $post->ID ) ) {
         $data = $response->get_data();
