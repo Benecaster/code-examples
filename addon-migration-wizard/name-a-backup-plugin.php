@@ -13,7 +13,7 @@ add_filter( 'benecaster_migration_backup_plugins', function ( array $plugins ): 
     $plugins[] = [
         'slug'        => 'my-backup-plugin',
         // Not translated: a plugin's own proper noun. A translated name
-        // stops the podcaster recognising it in their own menu.
+        // stops the podcaster from recognizing it in their own menu.
         'name'        => 'My Backup Plugin',
         // null is a correct answer. The wizard then names the plugin
         // without a link, which is better than linking somewhere wrong.
